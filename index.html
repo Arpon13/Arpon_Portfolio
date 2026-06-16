@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="description" content="Premium portfolio website for Md. Asif Shahriar Arpon, AI & Automation Engineer and Researcher." />
+	<title>Md. Asif Shahriar Arpon | AI & Automation Engineer</title>
+
+	<script>
+		window.tailwind = window.tailwind || {};
+		window.tailwind.config = {
+			theme: {
+				extend: {
+						fontFamily: {
+							sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+						},
+						boxShadow: {
+							glow: '0 0 0 1px rgba(16,185,129,.2), 0 0 30px rgba(16,185,129,.12), 0 0 60px rgba(99,102,241,.08)',
+						},
+						keyframes: {
+							float: {
+								'0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
+								'50%': { transform: 'translate3d(0, -18px, 0) scale(1.02)' },
+							},
+							pulseGlow: {
+								'0%, 100%': { opacity: .45 },
+								'50%': { opacity: .85 },
+							},
+							fadeUp: {
+								'0%': { opacity: 0, transform: 'translateY(24px)' },
+								'100%': { opacity: 1, transform: 'translateY(0)' },
+							},
+						},
+						animation: {
+							float: 'float 10s ease-in-out infinite',
+							pulseGlow: 'pulseGlow 5s ease-in-out infinite',
+							fadeUp: 'fadeUp .8s ease-out both',
+						},
+					},
+				},
+		};
+	</script>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
+	<style>
+		html { scroll-behavior: smooth; }
+		body { background:
+				radial-gradient(circle at 20% 10%, rgba(16,185,129,.12), transparent 25%),
+				radial-gradient(circle at 80% 15%, rgba(99,102,241,.12), transparent 25%),
+				radial-gradient(circle at 50% 80%, rgba(20,184,166,.10), transparent 28%),
+				linear-gradient(180deg, #020617 0%, #020617 40%, #0f172a 100%);
+		}
+		::selection { background: rgba(16,185,129,.28); color: white; }
+		.glass {
+			background: rgba(15, 23, 42, 0.62);
+			backdrop-filter: blur(18px);
+			-webkit-backdrop-filter: blur(18px);
+			border: 1px solid rgba(51, 65, 85, 0.75);
+		}
+		.mesh {
+			background:
+				radial-gradient(circle at 20% 20%, rgba(16,185,129,.2), transparent 24%),
+				radial-gradient(circle at 80% 20%, rgba(99,102,241,.18), transparent 22%),
+				radial-gradient(circle at 60% 80%, rgba(45,212,191,.16), transparent 24%),
+				linear-gradient(135deg, rgba(15,23,42,.7), rgba(2,6,23,.9));
+		}
+		.gradient-text {
+			background: linear-gradient(90deg, #5eead4 0%, #34d399 28%, #818cf8 60%, #c084fc 100%);
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+		}
+		.section-reveal { opacity: 0; transform: translateY(24px); transition: all .8s ease; }
+		.section-reveal.is-visible { opacity: 1; transform: translateY(0); }
+		.nav-link.active { color: #5eead4; }
+		.skill-pill { transition: all .25s ease; }
+		.skill-pill:hover { transform: translateY(-2px); border-color: rgba(16,185,129,.55); box-shadow: 0 0 0 1px rgba(16,185,129,.12), 0 8px 28px rgba(16,185,129,.12); }
+		.paper-card, .project-card, .timeline-card, .skill-card, .edu-card, .contact-card {
+			transition: all .3s ease;
+		}
+		.paper-card:hover, .project-card:hover, .timeline-card:hover, .skill-card:hover, .edu-card:hover, .contact-card:hover {
+			transform: translateY(-4px);
+			border-color: rgba(16,185,129,.35);
+			box-shadow: 0 0 0 1px rgba(16,185,129,.12), 0 20px 50px rgba(2,6,23,.45);
+		}
+		.scrollbar-hide::-webkit-scrollbar { display: none; }
+		.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+	</style>
+</head>
+<body class="text-slate-200 font-sans antialiased overflow-x-hidden">
+	<div class="fixed inset-0 pointer-events-none overflow-hidden">
+		<div class="absolute -top-28 -left-24 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl animate-float"></div>
+		<div class="absolute top-20 right-0 h-[28rem] w-[28rem] rounded-full bg-indigo-500/10 blur-3xl animate-float" style="animation-delay:-4s"></div>
+		<div class="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-teal-500/10 blur-3xl animate-pulseGlow"></div>
+	</div>
+
+	<header class="sticky top-0 z-50 border-b border-slate-800/70 glass">
+		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+			<div class="flex h-20 items-center justify-between py-4">
+				<a href="#home" class="group flex items-center gap-3">
+					<div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500/10 border border-emerald-400/20 shadow-glow">
+						<span class="text-emerald-300 font-black tracking-tight">AI</span>
+					</div>
+					<div>
+						<div class="text-lg font-extrabold tracking-tight text-white">Arpon.AI</div>
+						<div class="text-xs text-slate-400">AI & Automation Engineer</div>
+					</div>
+				</a>
+
+				<nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
+					<a class="nav-link transition-colors hover:text-emerald-300" href="#home" data-scroll>Home</a>
+					<a class="nav-link transition-colors hover:text-emerald-300" href="#about" data-scroll>About</a>
+					<a class="nav-link transition-colors hover:text-emerald-300" href="#experience" data-scroll>Experience</a>
+					<a class="nav-link transition-colors hover:text-emerald-300" href="#publications" data-scroll>Research & Publications</a>
+					<a class="nav-link transition-colors hover:text-emerald-300" href="#projects" data-scroll>Projects</a>
+					<a class="nav-link transition-colors hover:text-emerald-300" href="#skills" data-scroll>Skills</a>
+					<a class="nav-link transition-colors hover:text-emerald-300" href="#education" data-scroll>Education</a>
+					<a class="nav-link transition-colors hover:text-emerald-300" href="#contact" data-scroll>Contact</a>
+					<button id="downloadCvBtn" class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-emerald-300 transition-all duration-300 hover:bg-emerald-500/20 hover:shadow-glow">
+						<i class="fa-solid fa-download"></i>
+						Download CV
+					</button>
+				</nav>
+
+				<div class="flex items-center gap-3 lg:hidden">
+					<button id="downloadCvBtnMobile" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-500/10 text-emerald-300">
+						<i class="fa-solid fa-download"></i>
+					</button>
+					<button id="mobileMenuBtn" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-900/70 text-slate-200">
+						<i class="fa-solid fa-bars"></i>
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<div id="mobileMenu" class="lg:hidden hidden border-t border-slate-800/70 bg-slate-950/95">
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 flex flex-col gap-2 text-sm font-medium text-slate-300">
+				<a class="rounded-xl px-3 py-2 hover:bg-slate-800/70 hover:text-emerald-300" href="#home" data-scroll>Home</a>
+				<a class="rounded-xl px-3 py-2 hover:bg-slate-800/70 hover:text-emerald-300" href="#about" data-scroll>About</a>
+				<a class="rounded-xl px-3 py-2 hover:bg-slate-800/70 hover:text-emerald-300" href="#experience" data-scroll>Experience</a>
+				<a class="rounded-xl px-3 py-2 hover:bg-slate-800/70 hover:text-emerald-300" href="#publications" data-scroll>Research & Publications</a>
+				<a class="rounded-xl px-3 py-2 hover:bg-slate-800/70 hover:text-emerald-300" href="#projects" data-scroll>Projects</a>
+				<a class="rounded-xl px-3 py-2 hover:bg-slate-800/70 hover:text-emerald-300" href="#skills" data-scroll>Skills</a>
+				<a class="rounded-xl px-3 py-2 hover:bg-slate-800/70 hover:text-emerald-300" href="#education" data-scroll>Education</a>
+				<a class="rounded-xl px-3 py-2 hover:bg-slate-800/70 hover:text-emerald-300" href="#contact" data-scroll>Contact</a>
+			</div>
+		</div>
+	</header>
+
+	<main>
+		<section id="home" class="relative pt-8 lg:pt-14">
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+				<div class="mesh relative overflow-hidden rounded-[2rem] border border-slate-800/80 bg-slate-950/70 p-6 sm:p-10 lg:p-14 shadow-2xl">
+					<div class="absolute inset-0 opacity-50" style="background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size: 30px 30px;"></div>
+					<div class="relative grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
+						<div class="section-reveal" data-reveal>
+							<div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-emerald-300">
+								<span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+								AI / Automation / Research
+							</div>
+							<h1 class="mt-6 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-7xl">
+								Md. Asif Shahriar <span class="gradient-text">Arpon</span>
+							</h1>
+							<div class="mt-5">
+								<span class="inline-flex max-w-full items-center gap-2 rounded-2xl border border-emerald-400/20 bg-slate-900/70 px-4 py-3 text-slate-200">
+									<i class="fa-solid fa-wave-square text-emerald-300"></i>
+									<span id="typingText" class="font-semibold text-emerald-300"></span>
+									<span class="animate-pulse text-emerald-300">|</span>
+								</span>
+							</div>
+							<p class="mt-6 max-w-3xl text-base leading-8 text-slate-300 sm:text-lg">
+								Research-oriented CSE graduate with hands-on experience in medical imaging, healthcare AI, and scientific manuscript development. Passionate about bridging the gap between cutting-edge Deep Learning architectures and robust, real-world AI automation workflows.
+							</p>
+							<div class="mt-6 flex flex-wrap gap-3">
+								<span class="rounded-full border border-emerald-400/20 bg-emerald-500/10 px-4 py-2 text-sm text-emerald-200">Python</span>
+								<span class="rounded-full border border-indigo-400/20 bg-indigo-500/10 px-4 py-2 text-sm text-indigo-200">PyTorch</span>
+								<span class="rounded-full border border-cyan-400/20 bg-cyan-500/10 px-4 py-2 text-sm text-cyan-200">LangChain</span>
+								<span class="rounded-full border border-teal-400/20 bg-teal-500/10 px-4 py-2 text-sm text-teal-200">n8n</span>
+							</div>
+							<div class="mt-8 flex flex-col gap-4 sm:flex-row">
+								<a href="#publications" data-scroll class="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-400 px-6 py-3 font-semibold text-slate-950 transition-all duration-300 hover:-translate-y-1 hover:bg-emerald-300 hover:shadow-glow">
+									Explore Research
+									<i class="fa-solid fa-arrow-right"></i>
+								</a>
+								<a href="#contact" data-scroll class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-700 bg-slate-900/60 px-6 py-3 font-semibold text-slate-200 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400/40 hover:text-emerald-200">
+									Get in Touch
+									<i class="fa-solid fa-paper-plane"></i>
+								</a>
+							</div>
+						</div>
+
+						<div class="section-reveal" data-reveal>
+							<div class="relative overflow-hidden rounded-[1.8rem] border border-slate-800 bg-slate-900/55 shadow-2xl">
+								<div class="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-transparent to-indigo-500/10"></div>
+								<div class="absolute inset-0 bg-[radial-gradient(circle_at_78%_22%,rgba(16,185,129,.22),transparent_30%)]"></div>
+								<div class="relative min-h-[27rem] sm:min-h-[32rem] lg:min-h-[38rem]">
+									<img src="facebook_profile_Img.jpg" alt="Md. Asif Shahriar Arpon" class="absolute inset-0 h-full w-full object-cover object-top" />
+									<div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/55 to-transparent"></div>
+									<div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+									<div class="absolute left-5 top-5 rounded-2xl border border-emerald-400/20 bg-slate-950/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-emerald-300">
+										AI Engineer Profile
+									</div>
+									<div class="absolute bottom-5 left-5 right-5 flex flex-wrap gap-3">
+										<div class="rounded-2xl border border-slate-700 bg-slate-950/75 px-4 py-3">
+											<div class="text-2xl font-black text-emerald-300">7+</div>
+											<div class="text-[11px] uppercase tracking-[0.18em] text-slate-400">Publications</div>
+										</div>
+										<div class="rounded-2xl border border-slate-700 bg-slate-950/75 px-4 py-3">
+											<div class="text-2xl font-black text-indigo-300">3</div>
+											<div class="text-[11px] uppercase tracking-[0.18em] text-slate-400">Roles</div>
+										</div>
+										<div class="rounded-2xl border border-slate-700 bg-slate-950/75 px-4 py-3">
+											<div class="text-2xl font-black text-cyan-300">AI</div>
+											<div class="text-[11px] uppercase tracking-[0.18em] text-slate-400">Automation</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="about" class="section-reveal py-24" data-reveal>
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+				<div class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+					<div class="rounded-[1.75rem] border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
+						<p class="text-sm font-semibold uppercase tracking-[0.28em] text-emerald-300">About Me</p>
+						<h2 class="mt-3 text-3xl font-black text-white sm:text-4xl">Building real-world AI that stays explainable</h2>
+						<p class="mt-5 leading-8 text-slate-300">I work at the intersection of deep learning research and practical automation engineering. My goal is to turn novel model ideas into robust systems that can be deployed, monitored, and trusted in real operational environments.</p>
+						<p class="mt-4 leading-8 text-slate-400">From medical imaging pipelines to LLM-powered automation workflows, I focus on performance, interpretability, and production readiness.</p>
+					</div>
+					<div class="grid gap-4">
+						<div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+							<div class="flex items-center gap-3 text-emerald-300"><i class="fa-solid fa-brain"></i><span class="font-semibold">Research Strength</span></div>
+							<p class="mt-3 text-slate-400 leading-7">Conference publications, journal submissions, and reproducible experimentation with CNNs, ViTs, and segmentation architectures.</p>
+						</div>
+						<div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+							<div class="flex items-center gap-3 text-indigo-300"><i class="fa-solid fa-gears"></i><span class="font-semibold">Engineering Strength</span></div>
+							<p class="mt-3 text-slate-400 leading-7">Automation orchestration with n8n, API integrations, RAG workflows, and system optimization for business productivity.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="experience" class="section-reveal py-24" data-reveal>
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+				<div class="max-w-3xl">
+					<p class="text-sm font-semibold uppercase tracking-[0.28em] text-emerald-300">Professional Journey</p>
+					<h2 class="mt-3 text-3xl font-black text-white sm:text-4xl">Experience Timeline</h2>
+					<p class="mt-4 text-slate-400 leading-7">A chronological record of automation delivery, AI implementation, and research contribution across industry and academia.</p>
+				</div>
+				<div id="experienceTimeline" class="relative mt-14 space-y-8"></div>
+			</div>
+		</section>
+
+		<section id="publications" class="section-reveal py-24" data-reveal>
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+				<div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+					<div class="max-w-3xl">
+						<p class="text-sm font-semibold uppercase tracking-[0.28em] text-emerald-300">Research Output</p>
+						<h2 class="mt-3 text-3xl font-black text-white sm:text-4xl">Research & Scientific Publications</h2>
+						<p class="mt-4 text-slate-400 leading-7">Switch between published conference papers and manuscripts currently under review. Each published item can be opened for a detail view and abstract summary.</p>
+					</div>
+					<div class="inline-flex flex-wrap items-center gap-2 rounded-2xl border border-slate-800 bg-slate-900/60 p-2">
+						<button class="pub-tab active rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-300 bg-emerald-400 text-slate-950" data-tab="conference">Conference Papers (Published)</button>
+						<button class="pub-tab rounded-xl px-4 py-2 text-sm font-semibold text-slate-300 transition-all duration-300 hover:bg-slate-800" data-tab="journals">Journals (Under Review)</button>
+					</div>
+				</div>
+				<div id="publicationGrid" class="mt-10 grid gap-6 lg:grid-cols-2"></div>
+			</div>
+		</section>
+
+		<section id="projects" class="section-reveal py-24" data-reveal>
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+				<div class="max-w-3xl">
+					<p class="text-sm font-semibold uppercase tracking-[0.28em] text-emerald-300">Portfolio Archive</p>
+					<h2 class="mt-3 text-3xl font-black text-white sm:text-4xl">Projects</h2>
+					<p class="mt-4 text-slate-400 leading-7">Filter by category to explore the intersection of medical AI, retrieval systems, automation orchestration, and mobile products.</p>
+				</div>
+				<div class="mt-8 flex flex-wrap gap-3">
+					<button class="project-filter rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-200 transition-all duration-300 hover:bg-emerald-500/20" data-filter="all">All</button>
+					<button class="project-filter rounded-full border border-slate-700 bg-slate-900/70 px-4 py-2 text-sm font-semibold text-slate-300 transition-all duration-300 hover:border-emerald-400/30 hover:text-emerald-200" data-filter="ai-rag">AI & RAG</button>
+					<button class="project-filter rounded-full border border-slate-700 bg-slate-900/70 px-4 py-2 text-sm font-semibold text-slate-300 transition-all duration-300 hover:border-emerald-400/30 hover:text-emerald-200" data-filter="automation">Automation</button>
+					<button class="project-filter rounded-full border border-slate-700 bg-slate-900/70 px-4 py-2 text-sm font-semibold text-slate-300 transition-all duration-300 hover:border-emerald-400/30 hover:text-emerald-200" data-filter="mobile-web">Mobile & Web</button>
+				</div>
+				<div id="projectGrid" class="mt-8 grid gap-6 md:grid-cols-2"></div>
+			</div>
+		</section>
+
+		<section id="skills" class="section-reveal py-24" data-reveal>
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+				<div class="max-w-3xl">
+					<p class="text-sm font-semibold uppercase tracking-[0.28em] text-emerald-300">Technical Stack</p>
+					<h2 class="mt-3 text-3xl font-black text-white sm:text-4xl">Skills Grid</h2>
+					<p class="mt-4 text-slate-400 leading-7">Sleek skill clusters spanning analytics, AI systems, automation platforms, deep learning architectures, and the tools used to ship them.</p>
+				</div>
+				<div id="skillsGrid" class="mt-10 grid gap-6 lg:grid-cols-2"></div>
+			</div>
+		</section>
+
+		<section id="education" class="section-reveal py-24" data-reveal>
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+				<div class="max-w-3xl">
+					<p class="text-sm font-semibold uppercase tracking-[0.28em] text-emerald-300">Academic Foundation</p>
+					<h2 class="mt-3 text-3xl font-black text-white sm:text-4xl">Education & Competitions</h2>
+					<p class="mt-4 text-slate-400 leading-7">Academic excellence, lab research, and competition involvement supporting a strong engineering and research profile.</p>
+				</div>
+				<div id="educationGrid" class="mt-10 grid gap-6 lg:grid-cols-3"></div>
+			</div>
+		</section>
+
+		<section id="contact" class="section-reveal py-24" data-reveal>
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+				<div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+					<div class="contact-card rounded-[1.75rem] border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
+						<p class="text-sm font-semibold uppercase tracking-[0.28em] text-emerald-300">Contact Form</p>
+						<h2 class="mt-3 text-3xl font-black text-white">Let’s build something intelligent</h2>
+						<p class="mt-4 text-slate-400 leading-7">Use the form below to start a conversation about automation, AI products, research collaboration, or technical consulting.</p>
+						<form id="contactForm" class="mt-8 space-y-4">
+							<div class="grid gap-4 sm:grid-cols-2">
+								<input name="name" required class="w-full rounded-2xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-slate-100 placeholder:text-slate-500 outline-none transition-all duration-300 focus:border-emerald-400/50 focus:ring-2 focus:ring-emerald-400/20" type="text" placeholder="Your name" />
+								<input name="email" required class="w-full rounded-2xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-slate-100 placeholder:text-slate-500 outline-none transition-all duration-300 focus:border-emerald-400/50 focus:ring-2 focus:ring-emerald-400/20" type="email" placeholder="Your email" />
+							</div>
+							<textarea name="message" required rows="6" class="w-full rounded-2xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-slate-100 placeholder:text-slate-500 outline-none transition-all duration-300 focus:border-emerald-400/50 focus:ring-2 focus:ring-emerald-400/20" placeholder="Your message"></textarea>
+							<button class="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-3 font-semibold text-slate-950 transition-all duration-300 hover:-translate-y-1 hover:bg-emerald-300 hover:shadow-glow" type="submit">
+								<i class="fa-solid fa-paper-plane"></i>
+								Send Message
+							</button>
+						</form>
+					</div>
+
+					<div class="space-y-6">
+						<div class="contact-card rounded-[1.75rem] border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
+							<p class="text-sm font-semibold uppercase tracking-[0.28em] text-emerald-300">Direct Communication</p>
+							<div class="mt-6 space-y-4 text-slate-300">
+								<a class="flex items-center gap-4 rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3 transition-all duration-300 hover:border-emerald-400/30 hover:bg-slate-900" href="mailto:shahriararpon01@gmail.com">
+									<span class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-300"><i class="fa-solid fa-envelope"></i></span>
+									<span><span class="block text-xs uppercase tracking-[0.2em] text-slate-500">Email</span><span class="text-white">shahriararpon01@gmail.com</span></span>
+								</a>
+								<a class="flex items-center gap-4 rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3 transition-all duration-300 hover:border-emerald-400/30 hover:bg-slate-900" href="tel:01632872408">
+									<span class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-300"><i class="fa-solid fa-phone"></i></span>
+									<span><span class="block text-xs uppercase tracking-[0.2em] text-slate-500">Phone</span><span class="text-white">01632872408</span></span>
+								</a>
+								<div class="flex items-center gap-4 rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3">
+									<span class="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-300"><i class="fa-solid fa-location-dot"></i></span>
+									<span><span class="block text-xs uppercase tracking-[0.2em] text-slate-500">Location</span><span class="text-white">Ibrahimpur, Mirpur 14, Dhaka</span></span>
+								</div>
+							</div>
+						</div>
+
+						<div class="contact-card rounded-[1.75rem] border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
+							<p class="text-sm font-semibold uppercase tracking-[0.28em] text-emerald-300">Social Profiles</p>
+							<div class="mt-6 grid gap-3 sm:grid-cols-2">
+								<a target="_blank" rel="noopener noreferrer" href="https://github.com/Arpon13" class="rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-slate-300 transition-all duration-300 hover:border-emerald-400/30 hover:text-emerald-200"><i class="fa-brands fa-github mr-2 text-white"></i>GitHub</a>
+								<a target="_blank" rel="noopener noreferrer" href="https://linkedin.com" class="rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-slate-300 transition-all duration-300 hover:border-emerald-400/30 hover:text-emerald-200"><i class="fa-brands fa-linkedin mr-2 text-sky-300"></i>LinkedIn</a>
+								<a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?user=jdUyKOQAAAAJ" class="rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-slate-300 transition-all duration-300 hover:border-emerald-400/30 hover:text-emerald-200"><i class="fa-solid fa-graduation-cap mr-2 text-emerald-300"></i>Google Scholar</a>
+								<a target="_blank" rel="noopener noreferrer" href="https://www.researchgate.net/profile/Md-Arpon" class="rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-slate-300 transition-all duration-300 hover:border-emerald-400/30 hover:text-emerald-200"><i class="fa-solid fa-book-open mr-2 text-indigo-300"></i>ResearchGate</a>
+								<a target="_blank" rel="noopener noreferrer" href="https://orcid.org/0009-0008-0443-9455" class="rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-slate-300 transition-all duration-300 hover:border-emerald-400/30 hover:text-emerald-200 sm:col-span-2"><i class="fa-solid fa-id-badge mr-2 text-teal-300"></i>ORCID</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<footer class="mt-10 border-t border-slate-800 pt-6 text-center text-sm text-slate-500">
+					© 2026 Md. Asif Shahriar Arpon. Crafted with AI Excellence.
+				</footer>
+			</div>
+		</section>
+	</main>
+
+	<div id="publicationModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/80 px-4 py-8 backdrop-blur-md">
+		<div class="w-full max-w-3xl rounded-[1.75rem] border border-slate-800 bg-slate-900/95 shadow-2xl">
+			<div class="flex items-start justify-between gap-4 border-b border-slate-800 p-6">
+				<div>
+					<p class="text-xs font-semibold uppercase tracking-[0.28em] text-emerald-300">Publication Detail</p>
+					<h3 id="modalTitle" class="mt-2 text-2xl font-black text-white"></h3>
+				</div>
+				<button id="closeModalBtn" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-950/70 text-slate-300 hover:text-white">
+					<i class="fa-solid fa-xmark"></i>
+				</button>
+			</div>
+			<div class="space-y-5 p-6">
+				<div class="flex flex-wrap gap-2 text-sm">
+					<span id="modalVenue" class="rounded-full border border-emerald-400/20 bg-emerald-500/10 px-3 py-1 text-emerald-200"></span>
+					<span id="modalStatus" class="rounded-full border border-slate-700 bg-slate-950/70 px-3 py-1 text-slate-300"></span>
+				</div>
+				<p id="modalAbstract" class="leading-8 text-slate-300"></p>
+				<div class="grid gap-3 sm:grid-cols-2">
+					<div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
+						<div class="text-xs uppercase tracking-[0.2em] text-slate-500">Research Contribution</div>
+						<div id="modalContribution" class="mt-2 text-slate-200"></div>
+					</div>
+					<div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
+						<div class="text-xs uppercase tracking-[0.2em] text-slate-500">Keywords</div>
+						<div id="modalKeywords" class="mt-2 flex flex-wrap gap-2"></div>
+					</div>
+				</div>
+				<div id="modalActions" class="pt-1"></div>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		const experience = [
+			{
+				role: 'Jr. AI Automation Engineer', company: 'SM Technology', duration: '04/2026 - Present', location: 'Banashree, Dhaka', icon: 'fa-robot', color: 'emerald', bullets: [
+					'Developed and maintained automation workflows to streamline business operations.',
+					'Integrated APIs and third-party services to improve process efficiency.',
+					'Monitored, tested, and optimized automation systems for reliable performance.',
+					'Diagnosed and resolved workflow issues while collaborating on process improvements.'
+				]
+			},
+			{
+				role: 'Jr. AI Developer', company: 'Tech Enovative', duration: '01/2026 - 03/2026', location: 'Mirpur 12, Dhaka', icon: 'fa-brain', color: 'indigo', bullets: [
+					'Developed and integrated AI-powered solutions, including chatbots and recommendation systems.',
+					'Designed automation workflows to improve user interactions.',
+					'Integrated LLM and NLP APIs into web applications for intelligent real-time responses.'
+				]
+			},
+			{
+				role: 'Jr. Researcher', company: 'DIU NLP & ML Lab', duration: '05/2024 - 12/2025', location: 'Ashulia, Dhaka', icon: 'fa-microscope', color: 'cyan', bullets: [
+					'Authored/co-authored conference papers and journal manuscripts under review.',
+					'Conducted data preprocessing, EDA, and dataset preparation.',
+					'Developed and fine-tuned machine learning, deep learning (CNNs, ViTs), and NLP models.',
+					'Contributed to medical imaging research, literature reviews, and experimental design.'
+				]
+			}
+		];
+
+		const publications = {
+			conference: [
+				{
+					title: 'Rank_MRX: An Explainable Deep Ensemble Framework with SHAP Integration for Accurate Multi-Stage Diabetic Retinopathy Detection',
+					venue: 'IEEE Xplore, ICCIT 2025',
+					status: 'Published',
+					link: 'https://ieeexplore.ieee.org/document/11491814',
+					abstract: 'Rank_MRX presents a multi-stage diabetic retinopathy detection workflow that combines deep ensemble learning with SHAP-based interpretability. The framework is designed to improve class separation across disease stages while making the decision pathway more transparent for clinical interpretation.',
+					contribution: 'Explainable multi-stage retinal disease detection using a deep ensemble strategy.',
+					keywords: ['Diabetic Retinopathy', 'Deep Ensemble', 'SHAP', 'Explainable AI']
+				},
+				{
+					title: 'EndoLite-ViT: A Lightweight Vision Transformer for Explainable Automated Gastrointestinal Disease Classification',
+					venue: 'IEEE Xplore, ICCIT 2025',
+					status: 'Published',
+					link: 'https://ieeexplore.ieee.org/document/11490178',
+					abstract: 'EndoLite-ViT introduces a lightweight transformer architecture for gastrointestinal disease classification with an emphasis on interpretability and efficient inference. The model balances performance and deployment practicality for medical imaging pipelines.',
+					contribution: 'Transformer-based GI disease classification with an efficiency-first design.',
+					keywords: ['ViT', 'Gastrointestinal Imaging', 'Lightweight Model', 'Interpretability']
+				},
+				{
+					title: 'Efficient and Interpretable Skin Lesion Classification Using Light HybridViT: A Hybrid CNN-Transformer Model',
+					venue: 'IEEE Xplore, BECITHCON 2025',
+					status: 'Published',
+					link: 'https://ieeexplore.ieee.org/document/11504253',
+					abstract: 'Light HybridViT combines CNN feature extraction with transformer reasoning to classify skin lesions while keeping interpretability central to the pipeline. The approach is tailored for accurate dermatological screening and model transparency.',
+					contribution: 'Hybrid CNN-transformer architecture for skin lesion analysis.',
+					keywords: ['Skin Lesion', 'HybridViT', 'CNN', 'Transformer']
+				},
+				{
+					title: 'MedLeafNet: A Novel CNN Framework for Interpretable Multi-Species Medicinal Leaf Disease Classification Using SHAP and LIME',
+					venue: 'IEEE Xplore, ICCIT 2025',
+					status: 'Published',
+					link: 'https://ieeexplore.ieee.org/document/11491517',
+					abstract: 'MedLeafNet is a CNN-based framework for classifying medicinal leaf diseases across multiple species while retaining explainability through SHAP and LIME. It is built to support trustworthy agricultural and botanical diagnostics.',
+					contribution: 'Interpretable medicinal plant disease classification with post-hoc explainability.',
+					keywords: ['CNN', 'SHAP', 'LIME', 'Medicinal Leaves']
+				},
+				{
+					title: 'Automated Rice Variety Classification Using CNN and SHAP Interpretability: A Study on Bangladeshi Rice Seeds',
+					venue: 'Springer Nature, Big Data, IoT and Machine Learning',
+					status: 'Published',
+					link: 'https://link.springer.com/chapter/10.1007/978-3-032-15346-3_11',
+					abstract: 'This study applies CNN-based classification to Bangladeshi rice seed varieties and uses SHAP to identify visually influential traits. The work combines crop intelligence with model explainability to support practical agricultural decision-making.',
+					contribution: 'Rice seed variety classification with explainable feature attribution.',
+					keywords: ['Rice Classification', 'CNN', 'SHAP', 'Agricultural AI']
+				},
+				{
+					title: 'SO-EnsNet: An Ensemble Model for Sweet Orange Leaf Disease Classification',
+					venue: 'Springer Nature',
+					status: 'Published',
+					link: 'https://link.springer.com/chapter/10.1007/978-3-032-15764-5_43',
+					abstract: 'SO-EnsNet proposes an ensemble learning framework for sweet orange leaf disease classification with a focus on robust identification across visual variations in field conditions.',
+					contribution: 'Ensemble-based sweet orange leaf disease recognition for agricultural diagnostics.',
+					keywords: ['Ensemble', 'Leaf Disease', 'Sweet Orange', 'Agricultural Vision']
+				},
+				{
+					title: 'An Ensemble-Based Approach for Parkinson\'s Disease Prediction Leveraging Clinical and Lifestyle Data',
+					venue: 'Accepted at ConfBIM 2025, Taylor & Francis',
+					status: 'Accepted',
+					abstract: 'This work leverages clinical and lifestyle indicators with ensemble learning to improve Parkinson\'s disease prediction. The study aims to identify complementary signals across heterogeneous data sources for robust risk estimation.',
+					contribution: 'Ensemble prediction from mixed clinical and lifestyle features.',
+					keywords: ['Parkinson\'s Disease', 'Ensemble Learning', 'Clinical Data', 'Lifestyle Data']
+				}
+			],
+			journals: [
+				{
+					title: 'EyeLiteViT: An Explainable Lightweight Transformer Framework with Integrated Pseudo-Segmentation for Interpretable Retinal Disease Classification',
+					venue: 'Neural Computing and Applications',
+					status: 'Under Review',
+					abstract: 'EyeLiteViT targets interpretable retinal disease classification using a lightweight transformer core augmented with pseudo-segmentation cues. The manuscript emphasizes transparency alongside strong discriminative performance for ophthalmic imaging.',
+					contribution: 'Lightweight retinal transformer with interpretability-enhancing pseudo-segmentation.',
+					keywords: ['Retinal Imaging', 'Transformer', 'Pseudo-Segmentation', 'Explainable AI']
+				},
+				{
+					title: 'Fine-Grained Feature Learning Ensemble Networks for Colorectal Cancer Classification: Bridging Feature-level Fusion with Rank-based Ensemble Model',
+					venue: 'Multimedia Tools and Applications',
+					status: 'Under Review',
+					abstract: 'This manuscript proposes a fine-grained ensemble architecture for colorectal cancer classification that combines feature-level fusion with rank-based decision aggregation. The focus is on improving sensitivity to nuanced pathology patterns in imaging data.',
+					contribution: 'Rank-based ensemble learning for fine-grained cancer image classification.',
+					keywords: ['Colorectal Cancer', 'Feature Fusion', 'Ensemble', 'Medical Imaging']
+				},
+				{
+					title: 'An Optimized U-Net Model for Enhanced Nasal Polyp Detection and Precise Segmentation in Sinonasal CT Imaging',
+					venue: 'Emerging Science Journal',
+					status: 'Accepted',
+					abstract: 'The study refines a U-Net-based segmentation workflow for nasal polyp detection in sinonasal CT scans. The method is designed to improve both detection reliability and pixel-level anatomical precision.',
+					contribution: 'Optimized medical segmentation for sinonasal CT analysis.',
+					keywords: ['U-Net', 'Segmentation', 'CT Imaging', 'Nasal Polyp']
+				},
+				{
+					title: 'AgriViTX: An Attention-Aware Lightweight Vision Transformer with Pseudo-Segmentation for Multi-Crop Disease Classification',
+					venue: 'Emerging Science Journal',
+					status: 'Under Review',
+					abstract: 'AgriViTX introduces an attention-aware lightweight vision transformer that combines pseudo-segmentation cues with efficient classification for multi-crop disease detection.',
+					contribution: 'Lightweight attention-aware ViT for multi-crop disease classification.',
+					keywords: ['AgriViTX', 'Vision Transformer', 'Pseudo-Segmentation', 'Crop Disease']
+				}
+			]
+		};
+
+		const projects = [
+			{
+				title: 'EndoLite-ViT & MedLeaf Medical Systems',
+				category: 'ai-rag',
+				badge: 'AI & RAG / Research',
+				summary: 'Built hybrid CNN-ViT architectures incorporating MobileNetV2, Xception, and Vision Transformers trained on thousands of medical and plant leaf images. Fully integrated local web interfaces using FastAPI and Python, featuring SHAP and LIME model explainability.',
+				tags: ['FastAPI', 'Python', 'SHAP', 'LIME', 'ViT', 'Hybrid CNN']
+			},
+			{
+				title: 'LLM-Powered Research Paper Analyzer',
+				category: 'ai-rag',
+				badge: 'AI & RAG',
+				summary: 'RAG-based tool supporting multi-PDF uploads and conversational QA. Built using LangChain, FAISS, Hugging Face, and Ollama (Mistral, LLaMA3, Gemma) featuring a hybrid retrieval pipeline (BM25 + semantic search) and PostgreSQL user management.',
+				tags: ['LangChain', 'FAISS', 'Hugging Face', 'Ollama', 'PostgreSQL', 'BM25']
+			},
+			{
+				title: 'Enterprise AI Automation Suite',
+				category: 'automation',
+				badge: 'Automation',
+				summary: 'Architected and deployed highly efficient workflows including an end-to-end WhatsApp Bot via n8n integration, a Lead Generation & Facebook Messenger Bot utilizing GoHighLevel (GHL), and an automated Email Tracking & Extraction system powered by n8n and Make.',
+				tags: ['n8n', 'Make', 'GoHighLevel', 'WhatsApp Bot', 'Email Automation', 'CRM']
+			},
+			{
+				title: 'On The Go Mobile App',
+				category: 'mobile-web',
+				badge: 'Mobile & Web',
+				summary: 'A cross-platform Flutter application utilizing Dart and Firebase (Auth, Firestore, Storage). Key implementations include dynamic newsfeeds, real-time geolocation tracking via flutter_map, and emoji-based post reactions.',
+				tags: ['Flutter', 'Dart', 'Firebase', 'Firestore', 'Geolocation', 'Mobile UX']
+			}
+		];
+
+		const skills = [
+			{
+				group: 'Programming & Data Analysis',
+				items: ['C', 'C++', 'Python', 'SQL', 'Excel', 'Power BI', 'EDA', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn']
+			},
+			{
+				group: 'AI Frameworks & Integrations',
+				items: ['RAG', 'LLMs', 'Prompt Engineering', 'Hugging Face', 'LangChain', 'Streamlit', 'FastAPI', 'TensorFlow', 'PyTorch', 'Scikit-learn']
+			},
+			{
+				group: 'AI Automation Tools',
+				items: ['n8n', 'Make', 'Zapier', 'GoHighLevel (GHL)']
+			},
+			{
+				group: 'Deep Learning Architectures',
+				items: ['CNNs', 'Vision Transformers (ViT)', 'U-Net', 'OpenCV', 'Feature Engineering', 'Hyperparameter Tuning']
+			},
+			{
+				group: 'Tools & Frameworks',
+				items: ['Git', 'GitHub', 'VS Code', 'Jupyter Notebook', 'Docker', 'Laravel']
+			}
+		];
+
+		const education = [
+			{
+				title: 'BSc in Computer Science & Engineering',
+				period: '01/2022 - 12/2025',
+				institution: 'Daffodil International University',
+				highlight: 'CGPA: 3.94/4.00, Dean\'s List Award, Active ML Lab Researcher',
+				icon: 'fa-graduation-cap'
+			},
+			{
+				title: 'Higher Secondary Certificate (HSC)',
+				period: '2018 - 2020',
+				institution: 'Gazipur Cantonment College',
+				highlight: 'GPA: 5.00/5.00, Academic Olympiads',
+				icon: 'fa-school'
+			},
+			{
+				title: 'Secondary School Certificate (SSC)',
+				period: 'Passing Year: 2018',
+				institution: 'Gazipur Cantonment Board High School',
+				highlight: 'GPA: 5.00/5.00 • Extra-Curricular Highlights: NDAC 2025 Participant, Takeoff Programming Contest, active algorithmic competitor.',
+				icon: 'fa-award'
+			}
+		];
+
+		const experienceTimeline = document.getElementById('experienceTimeline');
+		const publicationGrid = document.getElementById('publicationGrid');
+		const projectGrid = document.getElementById('projectGrid');
+		const skillsGrid = document.getElementById('skillsGrid');
+		const educationGrid = document.getElementById('educationGrid');
+
+		function renderExperience() {
+			const colorMap = {
+				emerald: { text: 'text-emerald-300', bg: 'bg-emerald-400' },
+				indigo: { text: 'text-indigo-300', bg: 'bg-indigo-400' },
+				cyan: { text: 'text-cyan-300', bg: 'bg-cyan-400' }
+			};
+			experienceTimeline.innerHTML = experience.map((item, index) => {
+				const c = colorMap[item.color] || colorMap.emerald;
+				return `
+				<div class="timeline-card relative grid gap-6 lg:grid-cols-[0.22fr_1fr]">
+					<div class="hidden lg:flex justify-center">
+						<div class="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-slate-700 bg-slate-900/80 ${c.text} shadow-glow">
+							<i class="fa-solid ${item.icon} text-xl"></i>
+							<span class="absolute -bottom-6 h-3 w-3 rounded-full ${c.bg} ring-4 ring-slate-950"></span>
+						</div>
+					</div>
+					<div class="relative rounded-[1.5rem] border border-slate-800 bg-slate-900/60 p-6 sm:p-7">
+						<div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+							<div>
+								<div class="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-950/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">${String(index + 1).padStart(2, '0')}</div>
+								<h3 class="mt-4 text-2xl font-bold text-white">${item.role}</h3>
+								<p class="mt-1 text-lg text-emerald-300">${item.company}</p>
+							</div>
+							<div class="rounded-2xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-sm text-slate-300 sm:text-right">
+								<div class="font-semibold text-white">${item.duration}</div>
+								<div class="text-slate-400">${item.location}</div>
+							</div>
+						</div>
+						<div class="mt-5 space-y-3">
+							${item.bullets.map(bullet => `<div class="flex gap-3 text-slate-300"><span class="mt-2 h-2 w-2 shrink-0 rounded-full ${c.bg}"></span><p class="leading-7">${bullet}</p></div>`).join('')}
+						</div>
+					</div>
+				</div>
+				`;
+			}).join('');
+		}
+
+		function createPublicationCard(item, index, category) {
+			const isPublished = item.status !== 'Under Review';
+			return `
+				<article class="paper-card rounded-[1.5rem] border border-slate-800 bg-slate-900/60 p-6 sm:p-7">
+					<div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+						<span class="rounded-full border border-emerald-400/20 bg-emerald-500/10 px-3 py-1 text-emerald-200">${item.venue}</span>
+						<span class="rounded-full border border-slate-700 bg-slate-950/70 px-3 py-1 ${isPublished ? 'text-slate-300' : 'text-amber-200'}">${item.status}</span>
+					</div>
+					<h3 class="mt-5 text-2xl font-bold leading-tight text-white">${item.title}</h3>
+					<p class="mt-4 text-slate-400 leading-7">${item.abstract}</p>
+					<div class="mt-5 flex flex-wrap gap-2">
+						${item.keywords.map(kw => `<span class="rounded-full border border-slate-700 bg-slate-950/70 px-3 py-1 text-xs text-slate-300">${kw}</span>`).join('')}
+					</div>
+					<div class="mt-6 flex items-center justify-between gap-3">
+						<div class="text-sm text-slate-500">${isPublished ? 'Published paper' : 'Manuscript status'}</div>
+						${isPublished ? `<div class="flex flex-wrap items-center justify-end gap-2"><button class="read-paper-btn inline-flex items-center gap-2 rounded-full bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 transition-all duration-300 hover:-translate-y-1 hover:bg-emerald-300" data-category="${category}" data-index="${index}"><i class="fa-solid fa-book-open"></i> Details</button>${item.link ? `<a target="_blank" rel="noopener noreferrer" href="${item.link}" class="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-950/70 px-4 py-2 text-sm font-semibold text-slate-200 transition-all duration-300 hover:border-emerald-400/40 hover:text-emerald-200"><i class="fa-solid fa-arrow-up-right-from-square"></i> Read Paper</a>` : ''}</div>` : `<span class="inline-flex items-center gap-2 rounded-full border border-amber-400/20 bg-amber-500/10 px-4 py-2 text-sm font-semibold text-amber-200"><i class="fa-solid fa-hourglass-half"></i> Under Review</span>`}
+					</div>
+				</article>
+			`;
+		}
+
+		function renderPublications(tab = 'conference') {
+			publicationGrid.innerHTML = publications[tab].map((item, index) => createPublicationCard(item, index, tab)).join('');
+			document.querySelectorAll('.read-paper-btn').forEach(btn => {
+				btn.addEventListener('click', () => openPublicationModal(btn.dataset.category, Number(btn.dataset.index)));
+			});
+		}
+
+		function renderProjects(filter = 'all') {
+			const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+			projectGrid.innerHTML = filtered.map(project => `
+				<article class="project-card rounded-[1.5rem] border border-slate-800 bg-slate-900/60 p-6 sm:p-7">
+					<div class="flex items-center justify-between gap-4">
+						<span class="rounded-full border border-emerald-400/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-emerald-200">${project.badge}</span>
+						<i class="fa-solid fa-diagram-project text-xl text-indigo-300"></i>
+					</div>
+					<h3 class="mt-5 text-2xl font-bold text-white">${project.title}</h3>
+					<p class="mt-4 text-slate-400 leading-7">${project.summary}</p>
+					<div class="mt-6 flex flex-wrap gap-2">
+						${project.tags.map(tag => `<span class="rounded-full border border-slate-700 bg-slate-950/70 px-3 py-1 text-xs text-slate-300">${tag}</span>`).join('')}
+					</div>
+				</article>
+			`).join('');
+		}
+
+		function renderSkills() {
+			skillsGrid.innerHTML = skills.map((group, idx) => `
+				<div class="skill-card rounded-[1.5rem] border border-slate-800 bg-slate-900/60 p-6 sm:p-7">
+					<div class="flex items-center gap-3">
+						<div class="flex h-11 w-11 items-center justify-center rounded-xl ${idx % 2 === 0 ? 'bg-emerald-500/10 text-emerald-300' : 'bg-indigo-500/10 text-indigo-300'}"><i class="fa-solid fa-layer-group"></i></div>
+						<h3 class="text-xl font-bold text-white">${group.group}</h3>
+					</div>
+					<div class="mt-5 flex flex-wrap gap-3">
+						${group.items.map(item => `<span class="skill-pill rounded-full border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-slate-300">${item}</span>`).join('')}
+					</div>
+				</div>
+			`).join('');
+		}
+
+		function renderEducation() {
+			educationGrid.innerHTML = education.map((item, index) => `
+				<article class="edu-card rounded-[1.5rem] border border-slate-800 bg-slate-900/60 p-6 sm:p-7">
+					<div class="flex items-start justify-between gap-4">
+						<div class="flex h-12 w-12 items-center justify-center rounded-2xl ${index === 0 ? 'bg-emerald-500/10 text-emerald-300' : index === 1 ? 'bg-indigo-500/10 text-indigo-300' : 'bg-cyan-500/10 text-cyan-300'}">
+							<i class="fa-solid ${item.icon} text-xl"></i>
+						</div>
+						<span class="rounded-full border border-slate-700 bg-slate-950/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">${item.period}</span>
+					</div>
+					<h3 class="mt-5 text-2xl font-bold text-white">${item.title}</h3>
+					<p class="mt-2 text-lg text-emerald-300">${item.institution}</p>
+					<p class="mt-4 leading-7 text-slate-400">${item.highlight}</p>
+				</article>
+			`).join('');
+		}
+
+		function openPublicationModal(category, index) {
+			const item = publications[category][index];
+			document.getElementById('modalTitle').textContent = item.title;
+			document.getElementById('modalVenue').textContent = item.venue;
+			document.getElementById('modalStatus').textContent = item.status;
+			document.getElementById('modalAbstract').textContent = item.abstract;
+			document.getElementById('modalContribution').textContent = item.contribution;
+			document.getElementById('modalKeywords').innerHTML = item.keywords.map(kw => `<span class="rounded-full border border-slate-700 bg-slate-950/70 px-3 py-1 text-xs text-slate-300">${kw}</span>`).join('');
+			const modalActions = document.getElementById('modalActions');
+			modalActions.innerHTML = item.link ? `<a target="_blank" rel="noopener noreferrer" href="${item.link}" class="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-all duration-300 hover:bg-emerald-300"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Publication</a>` : '';
+			document.getElementById('publicationModal').classList.remove('hidden');
+			document.getElementById('publicationModal').classList.add('flex');
+			document.body.classList.add('overflow-hidden');
+		}
+
+		function closeModal() {
+			const modal = document.getElementById('publicationModal');
+			modal.classList.add('hidden');
+			modal.classList.remove('flex');
+			document.body.classList.remove('overflow-hidden');
+		}
+
+		renderExperience();
+		renderPublications();
+		renderProjects();
+		renderSkills();
+		renderEducation();
+
+		const typingTargets = [
+			'Research-oriented CSE Graduate',
+			'Jr. AI Automation Engineer',
+			'Deep Learning Researcher'
+		];
+		const typingEl = document.getElementById('typingText');
+		let typingIndex = 0, charIndex = 0, deleting = false;
+		function typeLoop() {
+			const current = typingTargets[typingIndex];
+			typingEl.textContent = current.slice(0, charIndex);
+			if (!deleting && charIndex < current.length) {
+				charIndex++;
+			} else if (deleting && charIndex > 0) {
+				charIndex--;
+			} else if (!deleting && charIndex === current.length) {
+				deleting = true;
+				setTimeout(typeLoop, 1200);
+				return;
+			} else if (deleting && charIndex === 0) {
+				deleting = false;
+				typingIndex = (typingIndex + 1) % typingTargets.length;
+			}
+			setTimeout(typeLoop, deleting ? 45 : 75);
+		}
+		typeLoop();
+
+		const navLinks = document.querySelectorAll('[data-scroll]');
+		navLinks.forEach(link => link.addEventListener('click', (e) => {
+			const target = document.querySelector(link.getAttribute('href'));
+			if (target) {
+				e.preventDefault();
+				target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+				document.getElementById('mobileMenu').classList.add('hidden');
+			}
+		}));
+
+		const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+		const mobileMenu = document.getElementById('mobileMenu');
+		mobileMenuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+		const publicationModal = document.getElementById('publicationModal');
+		document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+		publicationModal.addEventListener('click', (e) => { if (e.target === publicationModal) closeModal(); });
+		window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+		document.querySelectorAll('.pub-tab').forEach(btn => {
+			btn.addEventListener('click', () => {
+				document.querySelectorAll('.pub-tab').forEach(tab => {
+					tab.classList.remove('active', 'bg-emerald-400', 'text-slate-950');
+					tab.classList.add('text-slate-300');
+				});
+				btn.classList.add('active', 'bg-emerald-400', 'text-slate-950');
+				btn.classList.remove('text-slate-300');
+				renderPublications(btn.dataset.tab);
+			});
+		});
+
+		document.querySelectorAll('.project-filter').forEach(btn => {
+			btn.addEventListener('click', () => {
+				document.querySelectorAll('.project-filter').forEach(x => {
+					x.classList.remove('bg-emerald-500/10', 'border-emerald-400/30', 'text-emerald-200');
+					x.classList.add('bg-slate-900/70', 'border-slate-700', 'text-slate-300');
+				});
+				btn.classList.add('bg-emerald-500/10', 'border-emerald-400/30', 'text-emerald-200');
+				btn.classList.remove('bg-slate-900/70', 'border-slate-700', 'text-slate-300');
+				renderProjects(btn.dataset.filter);
+			});
+		});
+
+		const sections = document.querySelectorAll('section[id]');
+		const navMap = [...document.querySelectorAll('a[data-scroll]')];
+		const sectionObserver = new IntersectionObserver((entries) => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					navMap.forEach(link => {
+						const href = link.getAttribute('href').slice(1);
+						link.classList.toggle('active', href === entry.target.id);
+					});
+				}
+			});
+		}, { threshold: 0.35 });
+		sections.forEach(section => sectionObserver.observe(section));
+
+		const revealObserver = new IntersectionObserver((entries) => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					entry.target.classList.add('is-visible');
+					revealObserver.unobserve(entry.target);
+				}
+			});
+		}, { threshold: 0.16 });
+		document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+
+		document.getElementById('contactForm').addEventListener('submit', (e) => {
+			e.preventDefault();
+			const form = e.currentTarget;
+			const name = form.elements.name.value.trim();
+			const email = form.elements.email.value.trim();
+			const message = form.elements.message.value.trim();
+			const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+			const body = encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email}`);
+			window.location.href = `mailto:shahriararpon01@gmail.com?subject=${subject}&body=${body}`;
+			form.reset();
+		});
+
+		function downloadCv() {
+			const cv = `Md. Asif Shahriar Arpon\nAI & Automation Engineer | Deep Learning Researcher\n\nEmail: shahriararpon01@gmail.com\nPhone: 01632872408\nLocation: Ibrahimpur, Mirpur 14, Dhaka\n\nSummary\nResearch-oriented CSE graduate with hands-on experience in medical imaging, healthcare AI, and scientific manuscript development. Passionate about bridging cutting-edge Deep Learning architectures and real-world AI automation workflows.\n\nExperience\n- Jr. AI Automation Engineer, SM Technology (04/2026 - Present)\n- Jr. AI Developer, Tech Enovative (01/2026 - 03/2026)\n- Jr. Researcher, DIU NLP & ML Lab (05/2024 - 12/2025)\n\nEducation\n- BSc in CSE, Daffodil International University | CGPA 3.94/4.00\n- HSC, Gazipur Cantonment College | GPA 5.00/5.00\n- SSC, Gazipur Cantonment Board High School | GPA 5.00/5.00\n\nCore Skills\nPython, PyTorch, LangChain, n8n, FastAPI, TensorFlow, CNNs, ViT, RAG, LLMs, SHAP, LIME, Flutter, Firebase\n`;
+			const blob = new Blob([cv], { type: 'text/plain;charset=utf-8' });
+			const url = URL.createObjectURL(blob);
+			const a = document.createElement('a');
+			a.href = url;
+			a.download = 'Md_Asif_Shahriar_Arpon_CV.txt';
+			document.body.appendChild(a);
+			a.click();
+			a.remove();
+			URL.revokeObjectURL(url);
+		}
+
+		document.getElementById('downloadCvBtn').addEventListener('click', downloadCv);
+		document.getElementById('downloadCvBtnMobile').addEventListener('click', downloadCv);
+	</script>
+</body>
+</html>
